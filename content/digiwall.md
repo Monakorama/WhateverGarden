@@ -17,3 +17,5 @@ A digital wall of random scans, book covers, posters, and visual fragments I've 
     <figcaption>idk bro</figcaption>
   </figure>
 </div>
+
+<script src="lightbox.js" data-persist></script>
