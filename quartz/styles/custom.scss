@@ -146,12 +146,59 @@
     opacity: 0;
   }
 }
+// 1. Flex ordering so .page-banner appears above .page-header
+.center {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  order: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  .article-title {
+    text-align: center !important;
+    width: 100%;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .content-meta {
+    justify-content: center;
+    text-align: center !important;
+  }
+}
+
+article {
+  order: 1;
+  display: contents;
+}
+
+// 2. Header banner above the title
+.page-banner {
+  order: -1;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+  border: 1px dashed var(--secondary);
+  margin: 0 0 1.25rem 0 !important;
+}
+
+// 3. Updated flush-left hero section
 .hero-section {
+  order: 2;
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 1.75rem;
   align-items: start;
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
 
   img {
     width: 200px !important;
@@ -160,10 +207,17 @@
     border-radius: 6px;
     border: 1px dashed var(--secondary);
     margin: 0 !important;
+    justify-self: start;
   }
 
-  .hero-text h2 {
-    margin-top: 0 !important;
+  .hero-text {
+    text-align: left;
+
+    h2 {
+      margin-top: 0 !important;
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
   }
 
   @media (max-width: 640px) {
@@ -171,3 +225,4 @@
     gap: 1rem;
   }
 }
+
