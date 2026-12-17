@@ -1,3 +1,148 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+.sidebar.left,
+.sidebar.right {
+  background-color: #000000 ; // Replace with your preferred hex color
+}
+// 1. Remove grey background from the Explorer list, Graph View box, and Search bar
+.explorer-content,
+.graph > .graph-outer,
+.search > .search-button {
+  background-color: #000000 ; // Change to your preferred color or "transparent"
+}
+
+// 2. Optional: Add subtle borders so the Graph box and Search bar still stand out cleanly
+.graph > .graph-outer,
+.search > .search-button {
+  border: 1px solid #222222 ;
+}
+@media all and (min-width: 1024px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  // Ensure the outer wrapper spans the full screen width
+  .page {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  // 1. 3-column grid with 36px collapsed sidebars
+  #quartz-body {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) 36px !important;
+    grid-template-areas:
+      "grid-sidebar-left grid-center grid-sidebar-right"
+      "grid-sidebar-left grid-footer grid-sidebar-right" !important;
+    column-gap: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: grid-template-columns 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // 2. Expand hovered column
+  #quartz-body:has(.sidebar.left:hover),
+  #quartz-body:has(.sidebar.left:focus-within) {
+    grid-template-columns: 300px minmax(0, 1fr) 36px !important;
+  }
+
+  #quartz-body:has(.sidebar.right:hover),
+  #quartz-body:has(.sidebar.right:focus-within) {
+    grid-template-columns: 36px minmax(0, 1fr) 300px !important;
+  }
+
+  // 3. Reset Origami's negative margins/offsets so text is never clipped
+  #quartz-body .center,
+  #quartz-body footer {
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 960px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+    box-sizing: border-box !important;
+  }
+
+  // 4. Sidebars in grid flow
+  .sidebar.left,
+  .sidebar.right {
+    position: sticky !important;
+    top: 0;
+    height: 100vh;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    background-color: #000000 !important;
+    z-index: 10;
+  }
+
+  .sidebar.left {
+    border-right: 1px solid #1a1a1a;
+  }
+
+  .sidebar.right {
+    border-left: 1px solid #1a1a1a;
+  }
+
+  // Add inner padding only to the child wrapper so it doesn't push out when collapsed
+  .sidebar.left > *,
+  .sidebar.right > * {
+    opacity: 0;
+    pointer-events: none;
+    min-width: 260px;
+    padding: 1.5rem 1.25rem;
+    box-sizing: border-box;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar.left:hover > *,
+  .sidebar.left:focus-within > *,
+  .sidebar.right:hover > *,
+  .sidebar.right:focus-within > * {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // 5. Edge icons
+  .sidebar.left::after,
+  .sidebar.right::before {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    font-size: 1.1rem;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar.left::after {
+    content: "☰";
+    left: 0;
+  }
+
+  .sidebar.right::before {
+    content: "◈";
+    right: 0;
+  }
+
+  .sidebar.left:hover::after,
+  .sidebar.left:focus-within::after,
+  .sidebar.right:hover::before,
+  .sidebar.right:focus-within::before {
+    opacity: 0;
+  }
+}
