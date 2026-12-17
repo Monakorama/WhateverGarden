@@ -3,9 +3,10 @@ title: Welcome to Whatever Garden!
 tag:
 ---
 
+[!hero]
+![alt text](il_794xN.1005600354_6clh-1.png)
 
-
-# BRIEF INTRODUCTION
+## BRIEF INTRODUCTION
 
 This website mostly contain with whatever the things I want to add or publish!
 You can call me or know me as Monak or Mona, whatever...
