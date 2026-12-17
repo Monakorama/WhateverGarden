@@ -3,9 +3,9 @@ title: Welcome to Whatever Garden!
 tag:
 ---
 
----
-title: Welcome to Whatever Garden!
----
+
+
+
 
 <div class="hero-section">
   <img src="il_794xN.1005600354_6clh-1.png" alt="Portrait" />
