@@ -51,7 +51,7 @@ plugins:
     options:
       theme: origami # as listed in Obsidian's theme browser
       mode: dark # or dark / light
-      styleSettings: ./style-settings.json
+      styleSettings: ./quartz/styles/style-settings.json
   - source: "@quartz-community/created-modified-date"
     enabled: true 
   - source: "@quartz-community/created-modified-date"
