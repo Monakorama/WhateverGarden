@@ -148,3 +148,26 @@ window.addEventListener("pageshow", (event) => {
   activeAnchor = null
   document.querySelectorAll(".popover").forEach((popover) => popover.remove())
 })
+
+if (!(window as any).__lightboxBound) {
+  ;(window as any).__lightboxBound = true
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement
+    if (target && target.matches && target.matches(".scrapbook-item img")) {
+      let overlay = document.getElementById("twitter-lightbox")
+      if (!overlay) {
+        overlay = document.createElement("div")
+        overlay.id = "twitter-lightbox"
+        overlay.className = "lightbox"
+        overlay.innerHTML = '<img id="twitter-lightbox-img" src="" alt="Full view" />'
+        overlay.addEventListener("click", () => {
+          overlay!.style.display = "none"
+        })
+        document.body.appendChild(overlay)
+      }
+      const fullImg = document.getElementById("twitter-lightbox-img") as HTMLImageElement
+      fullImg.src = (target as HTMLImageElement).src
+      overlay.style.display = "flex"
+    }
+  })
+}
