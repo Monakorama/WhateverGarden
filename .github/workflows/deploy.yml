@@ -22,8 +22,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: quartz-community/action@v1
-        env:
-          QUARTZ_ALLOW_BROKEN_PLUGINS: "1"
+       
 
   deploy:
     needs: build
