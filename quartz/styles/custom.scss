@@ -225,4 +225,16 @@ article {
     gap: 1rem;
   }
 }
+@media all and (min-width: 1024px) {
+  .sidebar.left {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    background-color: #000000 !important;
+    overflow-y: auto; // Allows scrolling inside the sidebar if your folder list gets long
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
 
