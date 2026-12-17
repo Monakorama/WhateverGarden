@@ -146,3 +146,28 @@
     opacity: 0;
   }
 }
+.hero-section {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  margin: 1.5rem 0;
+
+  img {
+    width: 200px !important;
+    max-width: 200px !important;
+    height: auto !important;
+    border-radius: 6px;
+    border: 1px dashed var(--secondary);
+    margin: 0 !important;
+  }
+
+  .hero-text h2 {
+    margin-top: 0 !important;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
