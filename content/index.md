@@ -9,7 +9,7 @@ tag:
 
 
 <div class="hero-section">
-  <img src="il_794xN.1005600354_6clh-1.png" alt="Portrait" />
+  <img src="20221267.png" alt="Portrait" />
   <div class="hero-text">
 
 ## BRIEF INTRODUCTION
@@ -22,3 +22,6 @@ Hope you find whatever the thing that might interest you or you just curious and
 
   </div>
 </div>
+
+---
+## Explore: [[now|What I'm Doing Now]] • [[digiwall|Digiwall]]
